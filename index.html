@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猪突猛進！バースデーダッシュ</title>
+  <!-- Nothing Design fonts: Doto (display) + Space Grotesk (body) + Space Mono (labels/data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0,400;0,700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+
+    <!-- UI バー: instrument-panel style -->
+    <div id="ui-bar">
+      <div class="ui-stat">
+        <span class="ui-label">SCORE</span>
+        <span class="ui-value" id="ui-score">0</span>
+      </div>
+      <div class="ui-stat ui-stat--center">
+        <span class="ui-label">LIVES</span>
+        <div class="seg-bar" id="ui-lives">
+          <span class="seg-block active"></span>
+          <span class="seg-block active"></span>
+          <span class="seg-block active"></span>
+        </div>
+      </div>
+      <div class="ui-stat ui-stat--right">
+        <span class="ui-label">REMAINING</span>
+        <span class="ui-value" id="ui-items">—</span>
+      </div>
+      <div class="ui-stat ui-power-stat" id="ui-power" style="display:none">
+        <span class="ui-label">POWER</span>
+        <span class="ui-value ui-value--accent" id="power-timer">8</span><span class="ui-unit">s</span>
+      </div>
+    </div>
+
+    <!-- ゲームキャンバス -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- オーバーレイ画面 -->
+    <div id="overlay">
+
+      <!-- タイトル画面 -->
+      <div id="screen-title" class="screen active">
+        <div class="screen-box">
+          <p class="screen-eyebrow">BIRTHDAY GAME</p>
+          <h2 class="screen-doto">BIRTHDAY<br>DASH</h2>
+          <p class="screen-sub">猪突猛進な君へ贈る<br>誕生日迷路アドベンチャー</p>
+          <div class="how-to">
+            <div class="how-row"><span class="how-key">WASD / ↑↓←→</span><span class="how-desc">移動</span></div>
+            <div class="how-row"><span class="how-key">POWER ITEM</span><span class="how-desc">無敵 8秒</span></div>
+            <div class="how-row"><span class="how-key">HEART ITEM</span><span class="how-desc">ライフ +1</span></div>
+          </div>
+          <button id="btn-start" class="btn-primary">START</button>
+        </div>
+      </div>
+
+      <!-- クリア画面 -->
+      <div id="screen-clear" class="screen">
+        <div class="screen-box">
+          <p class="screen-eyebrow">COMPLETE</p>
+          <h2 class="screen-doto screen-doto--accent">HAPPY<br>BIRTHDAY</h2>
+          <p class="screen-msg">いつも猪突猛進な君へ</p>
+          <p id="clear-score" class="screen-score"></p>
+          <button id="btn-retry-clear" class="btn-primary">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <!-- ゲームオーバー画面 -->
+      <div id="screen-gameover" class="screen">
+        <div class="screen-box">
+          <p class="screen-eyebrow">GAME OVER</p>
+          <h2 class="screen-heading">ちょっと<br>休憩！</h2>
+          <p class="screen-sub">またチャレンジしてね</p>
+          <p id="gameover-score" class="screen-score"></p>
+          <button id="btn-retry" class="btn-primary">TRY AGAIN</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- スマホ用方向ボタン -->
+    <div id="dpad">
+      <div class="dpad-row">
+        <button class="dpad-btn" id="btn-up">↑</button>
+      </div>
+      <div class="dpad-row">
+        <button class="dpad-btn" id="btn-left">←</button>
+        <button class="dpad-btn" id="btn-down">↓</button>
+        <button class="dpad-btn" id="btn-right">→</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
